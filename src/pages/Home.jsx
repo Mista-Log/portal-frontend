@@ -24,7 +24,6 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
-            <span className="pill"><i /> 2025/2026 Admissions</span>
             <h1>Your postgraduate journey, <span className="accent">all in one place.</span></h1>
             <p className="lead">
               Apply for admission, track your status, manage verified payments, and register courses through one secure portal.
