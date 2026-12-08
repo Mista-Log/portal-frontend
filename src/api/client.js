@@ -1,7 +1,10 @@
 // Fetch wrapper: adds the JWT, refreshes the access token once on 401, and turns
 // Django REST Framework errors into readable messages.
 
-export const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+export const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  'https://portal-backend-pqub.onrender.com'
+).replace(/\/$/, '');
 
 
 console.log('API BASE URL:', API_URL);
