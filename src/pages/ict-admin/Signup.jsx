@@ -129,22 +129,24 @@ export default function ICTAdminSignup() {
     setBusy(true);
 
     try {
-      await request('/api/auth/ict-admin/register/', {
+
+        await request('/api/auth/create-ict-admin/', {
         method: 'POST',
         auth: false,
         body: {
-          first_name: form.first_name.trim(),
-          last_name: form.last_name.trim(),
-          email: form.email.trim().toLowerCase(),
-          department: form.department,
-          password: form.password,
-          confirm_password: form.confirm_password,
+            first_name: form.first_name.trim(),
+            last_name: form.last_name.trim(),
+            email: form.email.trim().toLowerCase(),
+            department: form.department,
+            password: form.password,
+            confirm_password: form.confirm_password,
         },
-      });
+        });
 
-      navigate('/ict-admin/login?registered=1', {
+        navigate('/ict-admin/login?registered=1', {
         replace: true,
-      });
+        });
+
     } catch (error) {
       const mapped = backendErrors(error.data);
       if (!Object.keys(mapped).length) {

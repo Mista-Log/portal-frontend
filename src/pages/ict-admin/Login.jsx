@@ -30,54 +30,43 @@ export default function ICTAdminLogin() {
   };
 
   async function submit(e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    const found = {};
+  const found = {};
 
-    if (!form.email.trim()) {
-      found.email = 'Email address is required.';
-    }
-
-    if (!form.password) {
-      found.password = 'Password is required.';
-    }
-
-    setErrors(found);
-
-    if (Object.keys(found).length) return;
-
-    setBusy(true);
-
-    try {
-      const user = await login(
-        form.email.trim().toLowerCase(),
-        form.password
-      );
-
-      // Never allow an applicant to enter the admin portal.
-      const staffRoles = [
-        'ICT_ADMIN',
-        'ADMISSION_OFFICER',
-        'REGISTRAR',
-        'PG_STAFF',
-      ];
-
-      if (!staffRoles.includes(user.role)) {
-        setErrors({
-          form: 'This account does not have administrator access.',
-        });
-        return;
-      }
-
-      navigate('/admin', { replace: true });
-    } catch (error) {
-      setErrors({
-        form: error.message || 'Invalid email or password.',
-      });
-    } finally {
-      setBusy(false);
-    }
+  if (!form.email.trim()) {
+    found.email = 'Email address is required.';
   }
+
+  if (!form.password) {
+    found.password = 'Password is required.';
+  }
+
+  setErrors(found);
+
+  if (Object.keys(found).length) return;
+
+  setBusy(true);
+
+  try {
+    await login(
+      form.email.trim().toLowerCase(),
+      form.password,
+      'staff'
+    );
+
+    navigate('/admin', { replace: true });
+
+  } catch (error) {
+    console.error('ICT Admin Login Error:', error);
+
+    setErrors({
+      form: error.message || 'Unable to sign in. Please try again.',
+    });
+  } finally {
+    setBusy(false);
+  }
+}
 
   return (
     <div className="auth-page">
