@@ -27,6 +27,9 @@ import Academics from './pages/admin/Academics';
 import Users from './pages/admin/Users';
 import Emails from './pages/admin/Emails';
 
+import ICTAdminLogin from './pages/ict-admin/Login';
+import ICTAdminSignup from './pages/ict-admin/Signup';
+
 const STUDENT_PAGES = {
   '/dashboard': Overview,
   '/dashboard/application': Application,
@@ -70,14 +73,43 @@ export default function App() {
   if (path === '/activate') return <Activate />;
   if (loading) return <Loading />;
 
-  if (['/login', '/admin/login', '/register', '/returning'].includes(path)) {
+  if (
+    [
+      '/login',
+      '/admin/login',
+      '/ict-admin/login',
+      '/ict-admin/signup',
+      '/register',
+      '/returning',
+    ].includes(path)
+  ) {
     if (user) return <Redirect to={homeFor(user)} />;
+
     if (path === '/admin/login') return <Login staff />;
-    return path === '/login' ? <Login /> : path === '/register' ? <Register /> : <Returning />;
+
+    if (path === '/ict-admin/login') return <ICTAdminLogin />;
+
+    if (path === '/ict-admin/signup') return <ICTAdminSignup />;
+
+    return path === '/login'
+      ? <Login />
+      : path === '/register'
+        ? <Register />
+        : <Returning />;
   }
 
   // Not signed in: staff pages go to the staff sign-in, everything else to the student sign-in.
-  if (!user) return <Redirect to={path.startsWith('/admin') ? '/admin/login' : '/login'} />;
+  if (!user) {
+    if (path.startsWith('/ict-admin')) {
+      return <Redirect to="/ict-admin/login" />;
+    }
+
+    return (
+      <Redirect
+        to={path.startsWith('/admin') ? '/admin/login' : '/login'}
+      />
+    );
+  }
 
   const slip = matchPath('/dashboard/slip/:id', path) || matchPath('/slip/:id', path);
   if (slip) return <Slip id={slip.id} />;

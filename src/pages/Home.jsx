@@ -115,7 +115,7 @@ export default function Home() {
           </div>
           <div className="footer-links">
             <a href="mailto:pgsupport@university.edu">pgsupport@university.edu</a>
-            <Link to="/admin/login" className="footer-staff">Staff sign-in</Link>
+            <Link to="/ict-admin/login" className="footer-staff">ICT sign-in</Link>
           </div>
         </div>
       </footer>
